@@ -4,7 +4,7 @@
 
 A simple bulletin board (CRUD) built with Laravel 13 and MySQL.
 Posts have a title and a body, and are listed newest first.
-Anyone can read posts. Posting requires an account, and only the author can edit or delete a post.
+Anyone can read posts. Posting requires an account with a verified email address, and only the author can edit or delete a post.
 
 | | Stack |
 |---|---|
@@ -24,7 +24,7 @@ Anyone can read posts. Posting requires an account, and only the author can edit
 
 - List, show, create, edit and delete posts
 - Sign up, log in and log out, with a policy (`PostPolicy`) that checks the author
-- Password reset through an emailed link
+- Email verification on sign-up, and password reset through an emailed link
 - Validation with a Form Request (`PostRequest`), with messages in Japanese
 - Route model binding and named routes
 - Live search, delete confirmation and toasts, with Lottie animations
@@ -35,14 +35,17 @@ Anyone can read posts. Posting requires an account, and only the author can edit
 |---|---|---|---|
 | GET | `/` | Post list | Everyone |
 | GET | `/posts/{post}` | Show a post | Everyone |
-| GET | `/posts/create` | New post form | Logged in |
-| POST | `/posts/store` | Create a post | Logged in |
+| GET | `/posts/create` | New post form | Verified |
+| POST | `/posts/store` | Create a post | Verified |
 | GET | `/posts/{post}/edit` | Edit form | Author |
 | PATCH | `/posts/{post}/update` | Update a post | Author |
 | DELETE | `/posts/{post}/destroy` | Delete a post | Author |
 | GET / POST | `/register` | Sign up | Guests |
 | GET / POST | `/login` | Log in | Guests |
 | POST | `/logout` | Log out | Logged in |
+| GET | `/email/verify` | Verification notice | Logged in |
+| GET | `/email/verify/{id}/{hash}` | Verify the email address | Logged in |
+| POST | `/email/verification-notification` | Resend the email | Logged in |
 | GET / POST | `/forgot-password` | Request a reset email | Guests |
 | GET | `/reset-password/{token}` | New password form | Guests |
 | POST | `/reset-password` | Change the password | Guests |
@@ -65,10 +68,10 @@ Run the tests with `composer test`. They use in-memory SQLite, so MySQL is not n
 ## Mail
 
 By default (`MAIL_MAILER=log`), mail is not sent but written to `storage/logs/laravel.log`.
-For local use, open the link in that log to reset a password.
+For local use, open the links in that log to verify an address or reset a password.
 
 To send mail, set `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM_ADDRESS` in `.env`.
-Do not leave it as `log` in production, because reset links would stay in the log file.
+Do not leave it as `log` in production, because nobody could verify an address to post, and reset links would stay in the log file.
 
 ## Security
 
@@ -79,7 +82,8 @@ Do not leave it as `log` in production, because reset links would stay in the lo
 - Length limits on input (title 255, body 10,000 characters), escaped output and CSRF protection
 - Encrypted sessions, and requests for hosts other than `APP_URL` are rejected outside the local environment
 
-Email verification is not implemented yet.
+Until the email address is verified, users can only read. Verification links expire after 60 minutes and work only while logged in to that account.
+Users who signed up before verification was added must also verify before their next post. They can send the email from the notice page.
 
 Posts created before accounts were added show "ゲスト" (guest) as the author, and nobody can edit or delete them.
 

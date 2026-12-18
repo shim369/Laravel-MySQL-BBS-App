@@ -1,36 +1,17 @@
-<x-layout>
-    <x-slot name="title">
-        Add New Post - BBS
-    </x-slot>
+<x-layout title="Add New Post - BBS">
+    <main class="container">
+        <a class="back-link" href="{{ route('posts.index') }}"><span>←</span> Back to posts</a>
 
-    <div class="back-link">
-        &laquo;<a href="{{route('posts.index')}}">Back</a>
-    </div>
-    <h1>Add New Post</h1>
-
-    <form action="{{ route('posts.store') }}" method="post">
-        @csrf
-
-        <div class="form-group">
-            <label>
-                Title
-                <input type="text" name="title" value="{{ old('title') }}">
-            </label>
-            @error('title')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-        <div class="form-group">
-            <label>
-                Body
-                <textarea name="body">{{ old('body') }}</textarea>
-            </label>
-            @error('body')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-        <div class="form-button">
-            <button>Add</button>
-        </div>
-    </form>
+        <x-post-form
+            :action="route('posts.store')"
+            :cancel="route('posts.index')"
+            heading="Add New Post"
+            lead="タイトルと本文を入力して投稿しましょう。"
+            submit="Post"
+            aside-title="Write freely."
+            aside-text="入力中はペンが速く動き、投稿すると完了アニメーションが再生されます。"
+            done-title="Posted!"
+            done-text="投稿を保存しています…"
+        />
+    </main>
 </x-layout>

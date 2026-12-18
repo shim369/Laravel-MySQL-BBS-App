@@ -28,7 +28,7 @@ class PostController extends Controller
     {
         Post::create($request->validated());
 
-        return redirect()->route('posts.index');
+        return redirect()->route('posts.index')->with('status', '投稿しました');
     }
 
     public function edit(Post $post): View
@@ -40,13 +40,13 @@ class PostController extends Controller
     {
         $post->update($request->validated());
 
-        return redirect()->route('posts.show', $post);
+        return redirect()->route('posts.show', $post)->with('status', '投稿を更新しました');
     }
 
     public function destroy(Post $post): RedirectResponse
     {
         $post->delete();
 
-        return redirect()->route('posts.index');
+        return redirect()->route('posts.index')->with('status', '投稿を削除しました');
     }
 }

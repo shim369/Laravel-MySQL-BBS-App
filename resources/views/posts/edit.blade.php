@@ -1,37 +1,19 @@
-<x-layout>
-    <x-slot name="title">
-        Edit Post - BBS
-    </x-slot>
+<x-layout title="Edit Post - BBS">
+    <main class="container">
+        <a class="back-link" href="{{ route('posts.show', $post) }}"><span>←</span> Back to post</a>
 
-    <div class="back-link">
-        &laquo;<a href="{{route('posts.show', $post)}}">Back</a>
-    </div>
-    <h1>Edit Post</h1>
-
-    <form action="{{ route('posts.update',$post) }}" method="post">
-        @method('PATCH')
-        @csrf
-
-        <div class="form-group">
-            <label>
-                Title
-                <input type="text" name="title" value="{{ old('title',$post->title) }}">
-            </label>
-            @error('title')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-        <div class="form-group">
-            <label>
-                Body
-                <textarea name="body">{{ old('body',$post->body) }}</textarea>
-            </label>
-            @error('body')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-        <div class="form-button">
-            <button>Update</button>
-        </div>
-    </form>
+        <x-post-form
+            :action="route('posts.update', $post)"
+            method="PATCH"
+            :post="$post"
+            :cancel="route('posts.show', $post)"
+            heading="Edit Post"
+            lead="内容を書き換えて保存しましょう。"
+            submit="Update"
+            aside-title="Polish it up."
+            aside-text="入力中はペンが速く動き、保存すると完了アニメーションが再生されます。"
+            done-title="Updated!"
+            done-text="変更を保存しています…"
+        />
+    </main>
 </x-layout>

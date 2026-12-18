@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Http\Requests\PostRequest;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -23,21 +24,25 @@ class PostTest extends TestCase
     public function test_empty_index_create_show_and_edit_pages_are_displayed(): void
     {
         $this->get(route('posts.index'))->assertOk()->assertSee('No posts yet');
-        $this->get(route('posts.create'))->assertOk();
-
         $post = Post::factory()->create(['title' => '表示する投稿']);
+        $this->actingAs($post->user);
+        $this->get(route('posts.create'))->assertOk();
         $this->get(route('posts.show', $post))->assertOk()->assertSee('表示する投稿');
         $this->get(route('posts.edit', $post))->assertOk()->assertSee('表示する投稿');
     }
 
     public function test_post_can_be_created_updated_and_deleted(): void
     {
+        $this->actingAs($user = User::factory()->create());
+
         $this->post(route('posts.store'), ['title' => 'はじめまして', 'body' => "1行目\r\n2行目"])
             ->assertRedirect(route('posts.index'))
             ->assertSessionHas('status', '投稿しました');
         $this->assertDatabaseHas('posts', ['title' => 'はじめまして', 'body' => "1行目\n2行目"]);
 
         $post = Post::sole();
+        $this->assertTrue($post->user->is($user));
+
         $this->patch(route('posts.update', $post), ['title' => '更新しました', 'body' => '本文'])
             ->assertRedirect(route('posts.show', $post))
             ->assertSessionHas('status', '投稿を更新しました');
@@ -55,6 +60,8 @@ class PostTest extends TestCase
     #[DataProvider('invalidInputs')]
     public function test_invalid_input_is_rejected(array $input, string $field, string $message): void
     {
+        $this->actingAs(User::factory()->create());
+
         $this->from(route('posts.create'))
             ->followingRedirects()
             ->post(route('posts.store'), $input + ['title' => 'タイトル', 'body' => '本文'])

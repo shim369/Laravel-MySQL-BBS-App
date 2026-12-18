@@ -4,10 +4,11 @@
 
 A simple bulletin board (CRUD) built with Laravel 13 and MySQL.
 Posts have a title and a body, and are listed newest first.
+Anyone can read posts. Posting requires an account, and only the author can edit or delete a post.
 
 | | Stack |
 |---|---|
-| Framework | Laravel 8 / PHP 7.3+ or 8 |
+| Framework | Laravel 13 / PHP 8.4.1+ |
 | Database | MySQL (Eloquent ORM, migrations) |
 | Views | Blade (layout component) |
 
@@ -15,28 +16,32 @@ Posts have a title and a body, and are listed newest first.
 
 ![Post list](docs/images/index.png)
 
-| Post | New post |
-|---|---|
-| ![Post](docs/images/show.png) | ![New post](docs/images/create.png) |
+| Post | New post | Log in |
+|---|---|---|
+| ![Post](docs/images/show.png) | ![New post](docs/images/create.png) | ![Log in](docs/images/login.png) |
 
 ## Features
 
 - List, show, create, edit and delete posts
+- Sign up, log in and log out, with a policy (`PostPolicy`) that checks the author
 - Validation with a Form Request (`PostRequest`), with messages in Japanese
 - Route model binding and named routes
 - Live search, delete confirmation and toasts, with Lottie animations
 
 ## Routes
 
-| Method | Path | Description |
-|---|---|---|
-| GET | `/` | Post list |
-| GET | `/posts/{post}` | Show a post |
-| GET | `/posts/create` | New post form |
-| POST | `/posts/store` | Create a post |
-| GET | `/posts/{post}/edit` | Edit form |
-| PATCH | `/posts/{post}/update` | Update a post |
-| DELETE | `/posts/{post}/destroy` | Delete a post |
+| Method | Path | Description | Access |
+|---|---|---|---|
+| GET | `/` | Post list | Everyone |
+| GET | `/posts/{post}` | Show a post | Everyone |
+| GET | `/posts/create` | New post form | Logged in |
+| POST | `/posts/store` | Create a post | Logged in |
+| GET | `/posts/{post}/edit` | Edit form | Author |
+| PATCH | `/posts/{post}/update` | Update a post | Author |
+| DELETE | `/posts/{post}/destroy` | Delete a post | Author |
+| GET / POST | `/register` | Sign up | Guests |
+| GET / POST | `/login` | Log in | Guests |
+| POST | `/logout` | Log out | Logged in |
 
 ## Getting started
 
@@ -56,12 +61,14 @@ Run the tests with `composer test`. They use in-memory SQLite, so MySQL is not n
 ## Security
 
 - Security headers, including a Content Security Policy without inline scripts or styles
-- Create, update and delete are limited to 20 requests per minute per IP address
+- Create, update and delete are limited to 20 requests per minute per IP address, and login to 5 per minute per email address
+- Hashed passwords, and a new session ID on login
 - Length limits on input (title 255, body 10,000 characters), escaped output and CSRF protection
 - Encrypted sessions, and requests for hosts other than `APP_URL` are rejected outside the local environment
 
-There is no login: **anyone who can open the site can edit or delete any post.**
-Add authentication before making it public.
+Email verification and password reset are not implemented yet.
+
+Posts created before accounts were added show "ゲスト" (guest) as the author, and nobody can edit or delete them.
 
 In production, set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` to the real URL,
 and `SESSION_SECURE_COOKIE=true` when using HTTPS.

@@ -20,6 +20,14 @@ Laravel 13 と MySQL で作った、シンプルな掲示板(CRUD)です。
 |---|---|---|
 | ![投稿詳細](docs/images/show.png) | ![新規投稿](docs/images/create.png) | ![ログイン](docs/images/login.png) |
 
+| ユーザー登録 | メールアドレスの確認 |
+|---|---|
+| ![ユーザー登録](docs/images/register.png) | ![メールアドレスの確認](docs/images/verify-email.png) |
+
+| パスワード再設定の申し込み | 新しいパスワードの入力 |
+|---|---|
+| ![パスワード再設定の申し込み](docs/images/forgot-password.png) | ![新しいパスワードの入力](docs/images/reset-password.png) |
+
 ## 機能
 
 - 投稿の一覧・詳細・作成・編集・削除

@@ -20,6 +20,14 @@ Anyone can read posts. Posting requires an account with a verified email address
 |---|---|---|
 | ![Post](docs/images/show.png) | ![New post](docs/images/create.png) | ![Log in](docs/images/login.png) |
 
+| Sign up | Verify email |
+|---|---|
+| ![Sign up](docs/images/register.png) | ![Verify email](docs/images/verify-email.png) |
+
+| Forgot password | Reset password |
+|---|---|
+| ![Forgot password](docs/images/forgot-password.png) | ![Reset password](docs/images/reset-password.png) |
+
 ## Features
 
 - List, show, create, edit and delete posts

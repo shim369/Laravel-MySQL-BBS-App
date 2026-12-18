@@ -1,4 +1,4 @@
-@props(['title', 'showNewPost' => false])
+@props(['title', 'showNewPost' => false, 'showNav' => true])
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -21,12 +21,24 @@
                 <svg class="logo__mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#6C5CE7"/><path d="M10 13h16v9h-8l-5 4v-4h-3z" fill="#fff"/></svg>
                 <span class="logo__text">BBS</span>
             </a>
-            @if ($showNewPost)
+            @if ($showNav)
                 <nav class="nav" aria-label="メイン">
-                    <a class="btn btn--primary btn--pill" href="{{ route('posts.create') }}">
-                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
-                        New post
-                    </a>
+                    @auth
+                        <span class="nav__user">{{ auth()->user()->name }}</span>
+                        <form action="{{ route('logout') }}" method="post">
+                            @csrf
+                            <button class="btn btn--ghost btn--pill" type="submit">Log out</button>
+                        </form>
+                    @else
+                        <a class="btn btn--ghost btn--pill" href="{{ route('login') }}">Log in</a>
+                        <a class="btn btn--ghost btn--pill" href="{{ route('register') }}">Sign up</a>
+                    @endauth
+                    @if ($showNewPost)
+                        <a class="btn btn--primary btn--pill" href="{{ route('posts.create') }}">
+                            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+                            New post
+                        </a>
+                    @endif
                 </nav>
             @endif
         </div>

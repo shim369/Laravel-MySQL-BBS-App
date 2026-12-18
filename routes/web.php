@@ -1,17 +1,31 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisterController::class, 'create'])->name('register');
+    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:register');
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login');
+});
+
+Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
 Route::controller(PostController::class)->name('posts.')->group(function () {
     Route::get('/', 'index')->name('index');
-    Route::get('/posts/create', 'create')->name('create');
     Route::get('/posts/{post}', 'show')->name('show')->whereNumber('post');
-    Route::get('/posts/{post}/edit', 'edit')->name('edit')->whereNumber('post');
 
-    Route::middleware('throttle:post-writes')->group(function () {
-        Route::post('/posts/store', 'store')->name('store');
-        Route::patch('/posts/{post}/update', 'update')->name('update')->whereNumber('post');
-        Route::delete('/posts/{post}/destroy', 'destroy')->name('destroy')->whereNumber('post');
+    Route::middleware('auth')->group(function () {
+        Route::get('/posts/create', 'create')->name('create');
+        Route::get('/posts/{post}/edit', 'edit')->name('edit')->whereNumber('post')->can('update', 'post');
+
+        Route::middleware('throttle:post-writes')->group(function () {
+            Route::post('/posts/store', 'store')->name('store');
+            Route::patch('/posts/{post}/update', 'update')->name('update')->whereNumber('post')->can('update', 'post');
+            Route::delete('/posts/{post}/destroy', 'destroy')->name('destroy')->whereNumber('post')->can('delete', 'post');
+        });
     });
 });

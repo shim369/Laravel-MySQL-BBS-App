@@ -38,6 +38,7 @@
                                 <div class="post-card__top"><span class="post-card__no">{{ sprintf('%02d', $post->id) }}</span><time datetime="{{ $post->created_at?->toDateString() }}">{{ $post->created_at?->format('Y.m.d') }}</time></div>
                                 <h3>{{ $post->title }}</h3>
                                 <p>{{ Str::limit($post->body, 80) }}</p>
+                                <span class="post-card__author">by {{ $post->user->name ?? 'ゲスト' }}</span>
                                 <span class="post-card__more">Read more <span>→</span></span>
                             </a>
                         </li>

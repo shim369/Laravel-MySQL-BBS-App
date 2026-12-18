@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // APP_URL 以外のホスト名を名乗るリクエストを拒否する (local 環境を除く)
         $middleware->trustHosts(subdomains: false);
 
+        $middleware->redirectUsersTo(fn () => route('posts.index'));
+
         $middleware->prepend(SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

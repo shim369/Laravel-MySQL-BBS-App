@@ -11,7 +11,7 @@ class PostController extends Controller
 {
     public function index(): View
     {
-        return view('index', ['posts' => Post::latest()->latest('id')->get()]);
+        return view('index', ['posts' => Post::with('user')->latest()->latest('id')->get()]);
     }
 
     public function show(Post $post): View
@@ -26,7 +26,7 @@ class PostController extends Controller
 
     public function store(PostRequest $request): RedirectResponse
     {
-        Post::create($request->validated());
+        $request->user()->posts()->create($request->validated());
 
         return redirect()->route('posts.index')->with('status', '投稿しました');
     }

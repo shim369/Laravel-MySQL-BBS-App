@@ -28,6 +28,12 @@ Laravel 13 と MySQL で作った、シンプルな掲示板(CRUD)です。
 |---|---|
 | ![パスワード再設定の申し込み](docs/images/forgot-password.png) | ![新しいパスワードの入力](docs/images/reset-password.png) |
 
+### スマートフォン
+
+| トップ | 投稿一覧 | 投稿詳細 | 新規投稿 |
+|---|---|---|---|
+| ![トップ](docs/images/mobile-index.png) | ![投稿一覧](docs/images/mobile-posts.png) | ![投稿詳細](docs/images/mobile-show.png) | ![新規投稿](docs/images/mobile-create.png) |
+
 ## 機能
 
 - 投稿の一覧・詳細・作成・編集・削除

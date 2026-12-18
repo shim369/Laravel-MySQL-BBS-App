@@ -28,6 +28,12 @@ Anyone can read posts. Posting requires an account with a verified email address
 |---|---|
 | ![Forgot password](docs/images/forgot-password.png) | ![Reset password](docs/images/reset-password.png) |
 
+### Mobile
+
+| Top | Post list | Post | New post |
+|---|---|---|---|
+| ![Top](docs/images/mobile-index.png) | ![Post list](docs/images/mobile-posts.png) | ![Post](docs/images/mobile-show.png) | ![New post](docs/images/mobile-create.png) |
+
 ## Features
 
 - List, show, create, edit and delete posts

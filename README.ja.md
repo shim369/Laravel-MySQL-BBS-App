@@ -16,23 +16,9 @@ Laravel 13 と MySQL で作った、シンプルな掲示板(CRUD)です。
 
 ![投稿一覧](docs/images/index.png)
 
-| 投稿詳細 | 新規投稿 | ログイン |
-|---|---|---|
-| ![投稿詳細](docs/images/show.png) | ![新規投稿](docs/images/create.png) | ![ログイン](docs/images/login.png) |
-
-| ユーザー登録 | メールアドレスの確認 |
+| 投稿詳細 | スマートフォン |
 |---|---|
-| ![ユーザー登録](docs/images/register.png) | ![メールアドレスの確認](docs/images/verify-email.png) |
-
-| パスワード再設定の申し込み | 新しいパスワードの入力 |
-|---|---|
-| ![パスワード再設定の申し込み](docs/images/forgot-password.png) | ![新しいパスワードの入力](docs/images/reset-password.png) |
-
-### スマートフォン
-
-| トップ | 投稿一覧 | 投稿詳細 | 新規投稿 |
-|---|---|---|---|
-| ![トップ](docs/images/mobile-index.png) | ![投稿一覧](docs/images/mobile-posts.png) | ![投稿詳細](docs/images/mobile-show.png) | ![新規投稿](docs/images/mobile-create.png) |
+| <img src="docs/images/show.png" alt="投稿詳細" width="600"> | <img src="docs/images/mobile-posts.png" alt="スマートフォン" width="180"> |
 
 ## 機能
 

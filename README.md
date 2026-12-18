@@ -16,23 +16,9 @@ Anyone can read posts. Posting requires an account with a verified email address
 
 ![Post list](docs/images/index.png)
 
-| Post | New post | Log in |
-|---|---|---|
-| ![Post](docs/images/show.png) | ![New post](docs/images/create.png) | ![Log in](docs/images/login.png) |
-
-| Sign up | Verify email |
+| Post | Mobile |
 |---|---|
-| ![Sign up](docs/images/register.png) | ![Verify email](docs/images/verify-email.png) |
-
-| Forgot password | Reset password |
-|---|---|
-| ![Forgot password](docs/images/forgot-password.png) | ![Reset password](docs/images/reset-password.png) |
-
-### Mobile
-
-| Top | Post list | Post | New post |
-|---|---|---|---|
-| ![Top](docs/images/mobile-index.png) | ![Post list](docs/images/mobile-posts.png) | ![Post](docs/images/mobile-show.png) | ![New post](docs/images/mobile-create.png) |
+| <img src="docs/images/show.png" alt="Post" width="600"> | <img src="docs/images/mobile-posts.png" alt="Mobile" width="180"> |
 
 ## Features
 

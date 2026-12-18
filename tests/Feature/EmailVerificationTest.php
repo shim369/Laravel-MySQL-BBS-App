@@ -57,6 +57,8 @@ class EmailVerificationTest extends TestCase
 
         $this->get(route('posts.index'))->assertOk();
         $this->get(route('posts.show', $post))->assertOk();
+        // 確認機能を付ける前に登録した人にはまだ送っていないため、「送りました」とは書かない
+        $this->get(route('verification.notice'))->assertOk()->assertSee($user->email)->assertDontSee('送りました');
 
         $input = ['title' => 'タイトル', 'body' => '本文'];
         $this->get(route('posts.create'))->assertRedirect(route('verification.notice'));

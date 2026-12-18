@@ -279,7 +279,7 @@ img, svg { display: block; }
 .nav__user { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .post-card__author { font-size: 13px; color: var(--muted-2); overflow-wrap: anywhere; }
 .article__author { min-width: 0; overflow-wrap: anywhere; }
-.compose__switch { margin: 0; font-size: 14px; color: var(--muted); }
+.compose__switch { margin: 0; font-size: 14px; line-height: 2; color: var(--muted); }
 
 /* JavaScript が無効でも投稿を表示する */
 @media (scripting: none) {

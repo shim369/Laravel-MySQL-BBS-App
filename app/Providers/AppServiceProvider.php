@@ -2,9 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -28,5 +31,18 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('password-reset', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+
+        ResetPassword::toMailUsing(function (User $user, string $token) {
+            $data = [
+                'name' => $user->name,
+                'url' => route('password.reset', ['token' => $token, 'email' => $user->email]),
+                'minutes' => config('auth.passwords.users.expire'),
+            ];
+
+            return (new MailMessage)
+                ->subject('【'.config('app.name').'】パスワードの再設定')
+                ->view(['mail.reset-password', 'mail.reset-password-text'], $data);
+        });
     }
 }

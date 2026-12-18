@@ -10,6 +10,6 @@
         <x-text-field name="email" label="Email" type="email" autocomplete="username" autofocus />
         <x-text-field name="password" label="Password" type="password" autocomplete="current-password" />
 
-        <x-slot:switch>アカウントがない方は <a href="{{ route('register') }}">新規登録</a></x-slot:switch>
+        <x-slot:switch>アカウントがない方は <a href="{{ route('register') }}">新規登録</a><br>パスワードを忘れた方は <a href="{{ route('password.request') }}">再設定</a></x-slot:switch>
     </x-auth-form>
 </x-layout>

@@ -11,6 +11,14 @@ Posts have a title and a body, and are listed newest first.
 | Database | MySQL (Eloquent ORM, migrations) |
 | Views | Blade (layout component) |
 
+## Screenshots
+
+![Post list](docs/images/index.png)
+
+| Post | New post |
+|---|---|
+| ![Post](docs/images/show.png) | ![New post](docs/images/create.png) |
+
 ## Features
 
 - List, show, create, edit and delete posts

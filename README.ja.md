@@ -11,6 +11,14 @@ Laravel 13 と MySQL で作った、シンプルな掲示板(CRUD)です。
 | データベース | MySQL(Eloquent ORM・マイグレーション) |
 | ビュー | Blade(レイアウトコンポーネント) |
 
+## 画面
+
+![投稿一覧](docs/images/index.png)
+
+| 投稿詳細 | 新規投稿 |
+|---|---|
+| ![投稿詳細](docs/images/show.png) | ![新規投稿](docs/images/create.png) |
+
 ## 機能
 
 - 投稿の一覧・詳細・作成・編集・削除

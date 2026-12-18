@@ -2,63 +2,51 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Post;
 use App\Http\Requests\PostRequest;
+use App\Models\Post;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class PostController extends Controller
 {
-
-    public function index() {
-
-        $posts = Post::latest()->get();
-
-        return view('index')
-            ->with(['posts' => $posts]);
+    public function index(): View
+    {
+        return view('index', ['posts' => Post::latest()->latest('id')->get()]);
     }
 
-    public function show(Post $post) {
-
-        return view('posts.show')
-        ->with(['post' => $post]);
+    public function show(Post $post): View
+    {
+        return view('posts.show', ['post' => $post]);
     }
 
-    public function create() {
-
+    public function create(): View
+    {
         return view('posts.create');
     }
 
-    public function store(PostRequest $request) {
+    public function store(PostRequest $request): RedirectResponse
+    {
+        Post::create($request->validated());
 
-        $post = new Post();
-        $post->title = $request->title;
-        $post->body = $request->body;
-        $post->save();
-
-        return redirect()
-            ->route('posts.index');
+        return redirect()->route('posts.index');
     }
 
-    public function edit(Post $post) {
-
-        return view('posts.edit')
-        ->with(['post' => $post]);
+    public function edit(Post $post): View
+    {
+        return view('posts.edit', ['post' => $post]);
     }
 
-    public function update(PostRequest $request, Post $post) {
+    public function update(PostRequest $request, Post $post): RedirectResponse
+    {
+        $post->update($request->validated());
 
-        $post->title = $request->title;
-        $post->body = $request->body;
-        $post->save();
-
-        return redirect()
-            ->route('posts.show', $post);
+        return redirect()->route('posts.show', $post);
     }
 
-    public function destroy(Post $post) {
+    public function destroy(Post $post): RedirectResponse
+    {
         $post->delete();
 
-        return redirect()
-            ->route('posts.index');
+        return redirect()->route('posts.index');
     }
 }

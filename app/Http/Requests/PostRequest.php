@@ -6,30 +6,26 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class PostRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
+     * @return array<string, list<string>>
      */
-    public function rules()
+    public function rules(): array
     {
         return [
-            'title' => 'required|min:3',
-            'body' => 'required',
+            'title' => ['required', 'min:3'],
+            'body' => ['required'],
         ];
     }
 
-    public function messages()
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
     {
         return [
             'title.required' => 'タイトルは必須です',

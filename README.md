@@ -24,6 +24,7 @@ Anyone can read posts. Posting requires an account, and only the author can edit
 
 - List, show, create, edit and delete posts
 - Sign up, log in and log out, with a policy (`PostPolicy`) that checks the author
+- Password reset through an emailed link
 - Validation with a Form Request (`PostRequest`), with messages in Japanese
 - Route model binding and named routes
 - Live search, delete confirmation and toasts, with Lottie animations
@@ -42,6 +43,9 @@ Anyone can read posts. Posting requires an account, and only the author can edit
 | GET / POST | `/register` | Sign up | Guests |
 | GET / POST | `/login` | Log in | Guests |
 | POST | `/logout` | Log out | Logged in |
+| GET / POST | `/forgot-password` | Request a reset email | Guests |
+| GET | `/reset-password/{token}` | New password form | Guests |
+| POST | `/reset-password` | Change the password | Guests |
 
 ## Getting started
 
@@ -58,15 +62,24 @@ php artisan serve           # http://127.0.0.1:8000
 
 Run the tests with `composer test`. They use in-memory SQLite, so MySQL is not needed.
 
+## Mail
+
+By default (`MAIL_MAILER=log`), mail is not sent but written to `storage/logs/laravel.log`.
+For local use, open the link in that log to reset a password.
+
+To send mail, set `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM_ADDRESS` in `.env`.
+Do not leave it as `log` in production, because reset links would stay in the log file.
+
 ## Security
 
 - Security headers, including a Content Security Policy without inline scripts or styles
 - Create, update and delete are limited to 20 requests per minute per IP address, and login to 5 per minute per email address
 - Hashed passwords, and a new session ID on login
+- Password reset links work once and expire after 60 minutes. Changing the password logs out other devices
 - Length limits on input (title 255, body 10,000 characters), escaped output and CSRF protection
 - Encrypted sessions, and requests for hosts other than `APP_URL` are rejected outside the local environment
 
-Email verification and password reset are not implemented yet.
+Email verification is not implemented yet.
 
 Posts created before accounts were added show "ゲスト" (guest) as the author, and nobody can edit or delete them.
 

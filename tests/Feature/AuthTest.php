@@ -21,7 +21,7 @@ class AuthTest extends TestCase
     public function test_user_can_register_and_the_password_is_hashed(): void
     {
         $this->get(route('register'))->assertOk();
-        $this->post(route('register'), self::REGISTRATION)->assertRedirect(route('posts.index'));
+        $this->post(route('register'), self::REGISTRATION)->assertRedirect(route('verification.notice'));
 
         $user = User::sole();
         $this->assertAuthenticatedAs($user);

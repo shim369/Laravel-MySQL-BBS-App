@@ -5,7 +5,7 @@
         lead="名前は投稿者名として公開されます。メールアドレスは公開されません。"
         submit="Sign up"
         aside-title="Join the board."
-        aside-text="登録すると、すぐに投稿を始められます。"
+        aside-text="登録後に届くメールのリンクを開くと、投稿を始められます。"
     >
         <x-text-field name="name" label="Name" maxlength="50" autocomplete="nickname" autofocus />
         <x-text-field name="email" label="Email" type="email" maxlength="255" autocomplete="username" />

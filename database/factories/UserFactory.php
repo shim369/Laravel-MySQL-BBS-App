@@ -19,8 +19,14 @@ class UserFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
+            'email_verified_at' => now(),
             // 推測できるパスワードのアカウントを作らないよう、毎回ランダムにする
             'password' => Str::random(40),
         ];
+    }
+
+    public function unverified(): static
+    {
+        return $this->state(['email_verified_at' => null]);
     }
 }

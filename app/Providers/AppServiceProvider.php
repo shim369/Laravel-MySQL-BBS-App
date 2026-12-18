@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -33,16 +34,38 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
         RateLimiter::for('password-reset', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
 
-        ResetPassword::toMailUsing(function (User $user, string $token) {
-            $data = [
-                'name' => $user->name,
-                'url' => route('password.reset', ['token' => $token, 'email' => $user->email]),
-                'minutes' => config('auth.passwords.users.expire'),
-            ];
+        // 確認メールを送り続けて、他人の受信箱を埋めるのを防ぐ
+        RateLimiter::for('verification', fn (Request $request) => [
+            Limit::perMinute(3)->by('minute:'.$request->user()?->id),
+            Limit::perHour(10)->by('hour:'.$request->user()?->id),
+        ]);
 
-            return (new MailMessage)
-                ->subject('【'.config('app.name').'】パスワードの再設定')
-                ->view(['mail.reset-password', 'mail.reset-password-text'], $data);
-        });
+        ResetPassword::toMailUsing(fn (User $user, string $token) => $this->actionMail('パスワードの再設定', [
+            'name' => $user->name,
+            'intro' => 'パスワードの再設定を受け付けました。新しいパスワードを設定してください。',
+            'action' => 'パスワードを再設定する',
+            'url' => route('password.reset', ['token' => $token, 'email' => $user->email]),
+            'minutes' => config('auth.passwords.users.expire'),
+            'outro' => '心当たりがない場合は、このメールを無視してください。パスワードは変わりません。',
+        ]));
+
+        VerifyEmail::toMailUsing(fn (User $user, string $url) => $this->actionMail('メールアドレスの確認', [
+            'name' => $user->name,
+            'intro' => 'ご登録ありがとうございます。メールアドレスを確認してください。',
+            'action' => 'メールアドレスを確認する',
+            'url' => $url,
+            'minutes' => config('auth.verification.expire', 60),
+            'outro' => '心当たりがない場合は、リンクを開かずに、このメールを無視してください。',
+        ]));
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function actionMail(string $subject, array $data): MailMessage
+    {
+        return (new MailMessage)
+            ->subject('【'.config('app.name').'】'.$subject)
+            ->view(['mail.action', 'mail.action-text'], $data);
     }
 }

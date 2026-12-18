@@ -39,6 +39,8 @@ class PasswordResetController extends Controller
         $status = Password::reset($request->validated(), function (User $user, string $password) {
             $user->password = $password;
             $user->setRememberToken(Str::random(60));
+            // メールのリンクを開けたので、アドレスの確認も済んだものとする
+            $user->email_verified_at ??= now();
             $user->save();
         });
 

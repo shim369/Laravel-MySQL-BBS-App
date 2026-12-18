@@ -3,38 +3,15 @@
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+Route::controller(PostController::class)->name('posts.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/posts/create', 'create')->name('create');
+    Route::get('/posts/{post}', 'show')->name('show')->whereNumber('post');
+    Route::get('/posts/{post}/edit', 'edit')->name('edit')->whereNumber('post');
 
-Route::get('/', [PostController::class, 'index'])
-    ->name('posts.index');
-
-Route::get('/posts/{post}', [PostController::class, 'show'])
-    ->name('posts.show')
-    ->where('post', '[0-9]+');
-
-Route::get('/posts/create', [PostController::class, 'create'])
-    ->name('posts.create');
-
-Route::post('/posts/store', [PostController::class, 'store'])
-    ->name('posts.store');
-
-Route::get('/posts/{post}/edit', [PostController::class, 'edit'])
-    ->name('posts.edit')
-    ->where('post', '[0-9]+');
-
-Route::patch('/posts/{post}/update', [PostController::class, 'update'])
-    ->name('posts.update')
-    ->where('post', '[0-9]+');
-
-Route::delete('/posts/{post}/destroy', [PostController::class, 'destroy'])
-    ->name('posts.destroy')
-    ->where('post', '[0-9]+');
+    Route::middleware('throttle:post-writes')->group(function () {
+        Route::post('/posts/store', 'store')->name('store');
+        Route::patch('/posts/{post}/update', 'update')->name('update')->whereNumber('post');
+        Route::delete('/posts/{post}/destroy', 'destroy')->name('destroy')->whereNumber('post');
+    });
+});
